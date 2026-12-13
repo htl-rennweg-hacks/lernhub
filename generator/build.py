@@ -71,6 +71,7 @@ def gen(t, rng, n):
             if not all(ev(ast.parse(w, mode="eval"), env) for w in t.get("where", [])):
                 continue
             q, a = fill(t["q"], env), fill(t["a"], env)
+            parse(q, 0, ""); parse(a, 0, "")
         except (ZeroDivisionError, ValueError, KeyError, SyntaxError, OverflowError, TypeError):
             continue
         if q not in seen:
@@ -101,6 +102,11 @@ def check_exam(d):
         for j, t in enumerate(tasks):
             if not (isinstance(t, dict) and isinstance(t.get("q"), str) and isinstance(t.get("a"), str)):
                 e.append("%s.tasks[%d]: q und a (Text) noetig" % (p, j))
+            else:
+                try:
+                    parse(t["q"], 0, ""); parse(t["a"], 0, "")
+                except ValueError as ex:
+                    e.append("%s.tasks[%d]: frac(...;...) falsch (%s)" % (p, j, ex))
         for j, t in enumerate(tpls):
             q = "%s.templates[%d]" % (p, j)
             try:
@@ -145,25 +151,156 @@ def validate_all():
     return load()[0]
 
 
+def parse(s, i, stop):
+    """Text mit frac(Zaehler;Nenner) -> Knoten (str oder ("f", zaehler, nenner))."""
+    nodes, buf, depth = [], "", 0
+    while i < len(s):
+        if s.startswith("frac(", i):
+            if buf:
+                nodes.append(buf); buf = ""
+            n, i = parse(s, i + 5, ";")
+            d, i = parse(s, i + 1, ")")
+            nodes.append(("f", n, d)); i += 1
+            continue
+        c = s[i]
+        if stop and depth == 0 and c == stop:
+            break
+        if c == "(":
+            depth += 1
+        elif c == ")":
+            if depth == 0 and stop:
+                raise ValueError("Klammer")
+            depth = max(depth - 1, 0)
+        buf += c; i += 1
+    else:
+        if stop:
+            raise ValueError("frac nicht geschlossen")
+    if buf:
+        nodes.append(buf)
+    return nodes, i
+
+
 def esc(s):
-    return html.escape(s).replace("\n", "<br>")
+    def r(nodes):
+        o = ""
+        for n in nodes:
+            o += html.escape(n).replace("\n", "<br>") if isinstance(n, str) else \
+                '<span class="fr"><span class="nu">%s</span><span class="de">%s</span></span>' % (r(n[1]), r(n[2]))
+        return o
+    try:
+        return r(parse(s, 0, "")[0])
+    except ValueError:
+        return html.escape(s)
 
 
 def js(o):
     return json.dumps(o, ensure_ascii=True, separators=(",", ":"))
 
 
-def pdf(lines):
-    def e(s):
-        return re.sub(r"[\x00-\x1f]", " ", s).replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
-    pages = [lines[i:i + 50] for i in range(0, len(lines), 50)] or [[]]
+_W = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278] + [556]*10 + [278,278,584,584,584,556,1015] + \
+     [667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611] + \
+     [278,278,278,469,556,333] + [556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500] + \
+     [334,260,334,584]
+WID = dict(zip([chr(c) for c in range(32, 127)], _W))
+NOOP = lambda x, y: ""
+
+
+def tw(s, sz, font="F1"):
+    return sum(WID.get(c, 556) for c in s) * sz / 1000.0 * (1.07 if font == "F2" else 1)
+
+
+def text_box(s, font, sz):
+    s = re.sub(r"[\x00-\x1f]", " ", s.encode("cp1252", "replace").decode("cp1252"))
+    ps = s.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+    return (tw(s, sz, font), 0.72 * sz, 0.21 * sz,
+            lambda x, y: "BT /%s %.1f Tf %.2f %.2f Td (%s) Tj ET\n" % (font, sz, x, y, ps))
+
+
+def hbox(boxes):
+    def fn(x, y):
+        o = ""
+        for bx in boxes:
+            o += bx[3](x, y); x += bx[0]
+        return o
+    return (sum(bx[0] for bx in boxes), max([bx[1] for bx in boxes] + [0]), max([bx[2] for bx in boxes] + [0]), fn)
+
+
+def row(ws, sz):
+    boxes = []
+    for i, (sb, w) in enumerate(ws):
+        if i and sb:
+            boxes.append((tw(" ", sz), 0, 0, NOOP))
+        boxes += w
+    return hbox(boxes)
+
+
+def frac_box(n, font, sz):
+    z = max(sz * 0.85, 6)
+    nu, de = row(words(n[1], font, z), z), row(words(n[2], font, z), z)
+    w, axis, gap = max(nu[0], de[0]) + 4, 0.28 * sz, 0.18 * sz
+
+    def fn(x, y):
+        return (nu[3](x + (w - nu[0]) / 2, y + axis + gap + nu[2]) + de[3](x + (w - de[0]) / 2, y + axis - gap - de[1]) +
+                "0.6 w %.2f %.2f m %.2f %.2f l S\n" % (x + 1, y + axis, x + w - 1, y + axis))
+    return (w, axis + gap + nu[1] + nu[2], max(de[1] + de[2] + gap - axis, 0), fn)
+
+
+def words(nodes, font, sz):
+    out, cur, pend, sb = [], [], False, False
+    for n in nodes:
+        if isinstance(n, str):
+            for part in re.split(r"(\s+)", n):
+                if not part:
+                    continue
+                if part.isspace():
+                    if cur:
+                        out.append((sb, cur)); cur = []
+                    pend = True
+                else:
+                    if not cur:
+                        sb, pend = pend, False
+                    cur.append(text_box(part, font, sz))
+        else:
+            if not cur:
+                sb, pend = pend, False
+            cur.append(frac_box(n, font, sz))
+    if cur:
+        out.append((sb, cur))
+    return out
+
+
+def pdf(paras):
+    """paras: Liste von (art, text), art = h1/h2/p. Eigenes Layout inkl. Bruchstrichen."""
+    pages, y = [[]], 800
+    for kind, text in paras:
+        font, sz, gap = {"h1": ("F2", 15, 8), "h2": ("F2", 12, 4), "p": ("F1", 11, 5)}[kind]
+        lines, cur, x = [], [], 0
+        for sb, bx in words(parse(text, 0, "")[0], font, sz):
+            wb = sum(q[0] for q in bx)
+            s = tw(" ", sz) if (cur and sb) else 0
+            if cur and x + s + wb > 495 - (18 if lines else 0):
+                lines.append(cur); cur, x, s = [], 0, 0
+            if s:
+                cur.append((s, 0, 0, NOOP)); x += s
+            cur += bx; x += wb
+        if cur:
+            lines.append(cur)
+        for li, ln in enumerate(lines):
+            hb = hbox(ln)
+            asc, desc = max(hb[1], 0.72 * sz), max(hb[2], 0.21 * sz)
+            if y - asc - desc < 50:
+                pages.append([]); y = 800
+            pages[-1].append(hb[3](50 + (18 if li and kind == "p" else 0), y - asc))
+            y -= asc + desc + 2
+        y -= gap
     objs = [b"<< /Type /Catalog /Pages 2 0 R >>",
-            ("<< /Type /Pages /Kids [%s] /Count %d >>" % (" ".join("%d 0 R" % (4 + 2 * i) for i in range(len(pages))), len(pages))).encode(),
-            b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"]
+            ("<< /Type /Pages /Kids [%s] /Count %d >>" % (" ".join("%d 0 R" % (5 + 2 * i) for i in range(len(pages))), len(pages))).encode(),
+            b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+            b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"]
     for i, p in enumerate(pages):
-        b = ("BT /F1 11 Tf 14 TL 50 800 Td\n" + "".join("(%s) Tj T*\n" % e(l) for l in p) + "ET").encode("cp1252", "replace")
-        objs.append(("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents %d 0 R >>" % (5 + 2 * i)).encode())
-        objs.append(b"<< /Length %d >>\nstream\n" % len(b) + b + b"\nendstream")
+        c = "".join(p).encode("cp1252", "replace")
+        objs.append(("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents %d 0 R >>" % (6 + 2 * i)).encode())
+        objs.append(b"<< /Length %d >>\nstream\n" % len(c) + c + b"\nendstream")
     out, offs = b"%PDF-1.4\n", []
     for n, o in enumerate(objs, 1):
         offs.append(len(out))
@@ -171,10 +308,6 @@ def pdf(lines):
     x = len(out)
     out += b"xref\n0 %d\n0000000000 65535 f \n" % (len(objs) + 1) + b"".join(b"%010d 00000 n \n" % o for o in offs)
     return out + b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF" % (len(objs) + 1, x)
-
-
-def wrap(s, ind=""):
-    return textwrap.wrap(s, 90, subsequent_indent=ind) or [""]
 
 
 def pretty(s):
@@ -211,13 +344,13 @@ def main():
         sh = []
         for s_ in range(S):
             hd = "%s - Uebungsblatt %d von %d" % (d["title"], s_ + 1, S)
-            ql, al = [hd + " - Aufgaben", "Stand: " + today, ""], [hd + " - Loesungen", "Stand: " + today, ""]
+            ql, al = [("h1", hd + " - Aufgaben"), ("p", "Stand: " + today)], [("h1", hd + " - Loesungen"), ("p", "Stand: " + today)]
             for name, fx, po, k in pools:
                 sel = [po[(s_ * k + j) % len(po)] for j in range(min(k, len(po)))] if po else []
-                ql += ["== " + name + " =="]; al += ["== " + name + " =="]
+                ql.append(("h2", name)); al.append(("h2", name))
                 for i, t in enumerate((fx if s_ == 0 else []) + sel, 1):
-                    ql += wrap("%d) %s" % (i, t["q"]), "    ") + [""]
-                    al += wrap("%d) %s" % (i, t["a"]), "    ") + [""]
+                    ql.append(("p", "%d) %s" % (i, t["q"])))
+                    al.append(("p", "%d) %s" % (i, t["a"])))
             fn = "%s-blatt%02d" % (eid, s_ + 1)
             (OUT / "pdf" / (fn + "-aufgaben.pdf")).write_bytes(pdf(ql))
             (OUT / "pdf" / (fn + "-loesungen.pdf")).write_bytes(pdf(al))
@@ -225,9 +358,9 @@ def main():
         o = {"t": esc(d["title"]), "sh": sh, "tp": topics}
         (OUT / "e" / (eid + ".js")).write_text("LH.exam(%s);" % js(o), encoding="utf-8")
         s = tree.setdefault(sc, {}).setdefault(fa, {}).setdefault(kl, [])
-        s.append({"id": eid, "n": pretty(st)})
-    T = [{"n": SCHOOLS.get(sc, pretty(sc).title()),
-          "f": [{"n": pretty(fa).title(), "c": [{"n": kl, "e": tree[sc][fa][kl]} for kl in sorted(tree[sc][fa])]} for fa in sorted(tree[sc])]}
+        s.append({"id": eid, "n": pretty(st), "k": st})
+    T = [{"k": sc, "n": SCHOOLS.get(sc, pretty(sc).title()),
+          "f": [{"k": fa, "n": pretty(fa).title(), "c": [{"k": kl, "n": kl, "e": tree[sc][fa][kl]} for kl in sorted(tree[sc][fa])]} for fa in sorted(tree[sc])]}
          for sc in sorted(tree)]
     (OUT / "tree.js").write_text("var TREE=%s;var TREE_DATE=%s;" % (js(T), js(today)), encoding="utf-8")
     print("OK:", len(items), "Pruefungen")

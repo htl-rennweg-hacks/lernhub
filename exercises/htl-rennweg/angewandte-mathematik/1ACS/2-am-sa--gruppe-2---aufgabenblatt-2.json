@@ -1,0 +1,591 @@
+{
+  "type": "math",
+  "title": "2. AM SA – Gruppe 2 – Aufgabenblatt 2",
+  "topics": [
+    {
+      "name": "1. Bruchrechnung",
+      "theory": "Beim Addieren und Subtrahieren müssen die Brüche zuerst auf einen gemeinsamen Nenner gebracht werden. Beim Multiplizieren werden Zähler und Nenner miteinander multipliziert. Beim Dividieren wird mit dem Kehrwert multipliziert. Ergebnisse vollständig kürzen.",
+      "tasks": [
+        {
+          "q": "Erkläre, wie man zwei Brüche mit unterschiedlichen Nennern addiert.",
+          "a": "Zuerst den Hauptnenner bestimmen, anschließend beide Brüche erweitern, die Zähler addieren und das Ergebnis kürzen."
+        },
+        {
+          "q": "Wie dividiert man zwei Brüche?",
+          "a": "Man multipliziert den ersten Bruch mit dem Kehrwert des zweiten Bruches."
+        }
+      ],
+      "templates": [
+        {
+          "q": "Berechne und kürze: frac({a};{d}) + frac({b};{d})",
+          "a": "frac({s};{d})",
+          "vars": {
+            "a": [1, 15],
+            "b": [1, 15],
+            "d": [2, 15]
+          },
+          "derive": {
+            "s": "a+b"
+          },
+          "where": [],
+          "count": 30
+        },
+        {
+          "q": "Berechne: frac({a};{b}) * frac({c};{d})",
+          "a": "frac({n};{m})",
+          "vars": {
+            "a": [1, 9],
+            "b": [2, 12],
+            "c": [1, 9],
+            "d": [2, 12]
+          },
+          "derive": {
+            "n": "a*c",
+            "m": "b*d"
+          },
+          "where": [],
+          "count": 30
+        },
+        {
+          "q": "Berechne: frac({a};{b}) + frac({c};{d})",
+          "a": "frac({n};{m})",
+          "vars": {
+            "a": [1, 9],
+            "b": [2, 10],
+            "c": [1, 9],
+            "d": [2, 10]
+          },
+          "derive": {
+            "n": "a*d+b*c",
+            "m": "b*d"
+          },
+          "where": [],
+          "count": 30
+        }
+      ],
+      "show": 5
+    },
+    {
+      "name": "2. Periodische Zahlen",
+      "theory": "Eine periodische Dezimalzahl besitzt eine Ziffernfolge, die sich unendlich oft wiederholt. Eine einstellige Periode wird durch Division durch 9 in einen Bruch umgewandelt. Bei zwei Periodenziffern verwendet man 99 als Nenner, bei drei Periodenziffern 999.",
+      "tasks": [
+        {
+          "q": "Wandle 0,3333... in einen Bruch um.",
+          "a": "Die Periode besteht aus einer Ziffer. Daher lautet der Bruch frac(3;9), gekürzt frac(1;3)."
+        },
+        {
+          "q": "Wie lautet der Nenner eines vollständig periodischen Dezimalbruches mit drei Periodenziffern?",
+          "a": "Der Nenner lautet 999."
+        }
+      ],
+      "templates": [
+        {
+          "q": "Wandle in einen Bruch um: 0,{a}{a}{a}... (Periode {a})",
+          "a": "frac({a};9)",
+          "vars": {
+            "a": [1, 9]
+          },
+          "derive": {},
+          "where": [],
+          "count": 9
+        },
+        {
+          "q": "Wandle in einen Bruch um: 0,{a}{b}{a}{b}... (Periode {a}{b})",
+          "a": "frac({n};99)",
+          "vars": {
+            "a": [1, 9],
+            "b": [0, 9]
+          },
+          "derive": {
+            "n": "10*a+b"
+          },
+          "where": [],
+          "count": 30
+        },
+        {
+          "q": "Wandle in einen Bruch um: 0,{a}{b}{b}{b}... (die erste Ziffer ist nicht periodisch, die Periode ist {b})",
+          "a": "frac({n};90)",
+          "vars": {
+            "a": [1, 9],
+            "b": [1, 9]
+          },
+          "derive": {
+            "n": "9*a+b"
+          },
+          "where": [],
+          "count": 30
+        }
+      ],
+      "show": 5
+    },
+    {
+      "name": "3. Rechnen mit ganzen Zahlen",
+      "theory": "Bei gleichen Vorzeichen werden die Beträge addiert und das gemeinsame Vorzeichen übernommen. Bei unterschiedlichen Vorzeichen werden die Beträge subtrahiert und das Vorzeichen der Zahl mit dem größeren Betrag übernommen. Bei Multiplikation und Division gilt: gleiche Vorzeichen ergeben positiv, unterschiedliche Vorzeichen ergeben negativ.",
+      "tasks": [
+        {
+          "q": "Was ergibt das Produkt zweier negativer Zahlen?",
+          "a": "Das Produkt ist positiv."
+        },
+        {
+          "q": "Was ergibt die Summe einer positiven und einer negativen Zahl?",
+          "a": "Man subtrahiert die Beträge. Das Vorzeichen der Zahl mit dem größeren Betrag bleibt erhalten."
+        }
+      ],
+      "templates": [
+        {
+          "q": "Berechne: {a} + {b:s}",
+          "a": "{s}",
+          "vars": {
+            "a": [-50, 50],
+            "b": [-50, 50]
+          },
+          "derive": {
+            "s": "a+b"
+          },
+          "where": [],
+          "count": 30
+        },
+        {
+          "q": "Berechne: {a} * {b}",
+          "a": "{s}",
+          "vars": {
+            "a": [-15, 15],
+            "b": [-15, 15]
+          },
+          "derive": {
+            "s": "a*b"
+          },
+          "where": [],
+          "count": 30
+        },
+        {
+          "q": "Berechne: ({a}) - ({b}) + ({c})",
+          "a": "{s}",
+          "vars": {
+            "a": [-30, 30],
+            "b": [-30, 30],
+            "c": [-30, 30]
+          },
+          "derive": {
+            "s": "a-b+c"
+          },
+          "where": [],
+          "count": 30
+        }
+      ],
+      "show": 5
+    },
+    {
+      "name": "4. Variablen und Terme",
+      "theory": "Variablen sind Platzhalter für Zahlen. Gleichartige Terme besitzen dieselben Variablen mit denselben Exponenten und können zusammengefasst werden. Beim Einsetzen werden die Variablen durch die angegebenen Zahlen ersetzt. Punktrechnung geht vor Strichrechnung.",
+      "tasks": [
+        {
+          "q": "Vereinfache: 3x + 5x - 2x",
+          "a": "3x + 5x - 2x = 6x."
+        },
+        {
+          "q": "Berechne den Wert von 2x + 3 für x = 4.",
+          "a": "2 * 4 + 3 = 11."
+        }
+      ],
+      "templates": [
+        {
+          "q": "Fasse zusammen: {a}x + {b}x",
+          "a": "{s}x",
+          "vars": {
+            "a": [1, 15],
+            "b": [1, 15]
+          },
+          "derive": {
+            "s": "a+b"
+          },
+          "where": [],
+          "count": 30
+        },
+        {
+          "q": "Berechne den Term {a}x + {b} für x = {x}.",
+          "a": "{s}",
+          "vars": {
+            "a": [-10, 10],
+            "b": [-20, 20],
+            "x": [-10, 10]
+          },
+          "derive": {
+            "s": "a*x+b"
+          },
+          "where": [],
+          "count": 30
+        },
+        {
+          "q": "Vereinfache: {a}x + {b} + {c}x + {d}",
+          "a": "{s}x + {t}",
+          "vars": {
+            "a": [-10, 10],
+            "b": [-20, 20],
+            "c": [-10, 10],
+            "d": [-20, 20]
+          },
+          "derive": {
+            "s": "a+c",
+            "t": "b+d"
+          },
+          "where": [],
+          "count": 30
+        }
+      ],
+      "show": 5
+    },
+    {
+      "name": "5. Binomische Formeln",
+      "theory": "Erste binomische Formel: (a+b)^2 = a^2+2ab+b^2. Zweite binomische Formel: (a-b)^2 = a^2-2ab+b^2. Dritte binomische Formel: (a+b)*(a-b) = a^2-b^2. Die Formeln helfen beim schnellen Ausmultiplizieren und Faktorisieren.",
+      "tasks": [
+        {
+          "q": "Schreibe die erste binomische Formel auf.",
+          "a": "(a+b)^2 = a^2+2ab+b^2."
+        },
+        {
+          "q": "Schreibe die dritte binomische Formel auf.",
+          "a": "(a+b)*(a-b) = a^2-b^2."
+        }
+      ],
+      "templates": [
+        {
+          "q": "Multipliziere aus: (x+{a})^2",
+          "a": "x^2+{b}x+{c}",
+          "vars": {
+            "a": [1, 15]
+          },
+          "derive": {
+            "b": "2*a",
+            "c": "a**2"
+          },
+          "where": [],
+          "count": 30
+        },
+        {
+          "q": "Multipliziere aus: (x-{a})^2",
+          "a": "x^2-{b}x+{c}",
+          "vars": {
+            "a": [1, 15]
+          },
+          "derive": {
+            "b": "2*a",
+            "c": "a**2"
+          },
+          "where": [],
+          "count": 30
+        },
+        {
+          "q": "Multipliziere aus: (x+{a})*(x-{b})",
+          "a": "x^2+{c}x-{d}",
+          "vars": {
+            "a": [1, 15],
+            "b": [1, 15]
+          },
+          "derive": {
+            "c": "a-b",
+            "d": "a*b"
+          },
+          "where": [],
+          "count": 30
+        }
+      ],
+      "show": 5
+    },
+    {
+      "name": "6. Pascalsches Dreieck",
+      "theory": "Das Pascalsche Dreieck beginnt mit der Zahl 1. Jede weitere Zeile beginnt und endet ebenfalls mit 1. Alle inneren Zahlen entstehen durch Addition der beiden darüberliegenden Zahlen. Die Zeilen entsprechen den Koeffizienten der Potenzen von (a+b). Die ersten Zeilen lauten: 1; 1 1; 1 2 1; 1 3 3 1; 1 4 6 4 1.",
+      "tasks": [
+        {
+          "q": "Ergänze die nächste Zeile nach 1 4 6 4 1.",
+          "a": "1 5 10 10 5 1."
+        },
+        {
+          "q": "Wie entsteht eine innere Zahl im Pascalschen Dreieck?",
+          "a": "Sie entsteht durch Addition der beiden Zahlen direkt darüber."
+        }
+      ],
+      "templates": [
+        {
+          "q": "Berechne den zweiten Koeffizienten der Zeile {n} im Pascalschen Dreieck. Die erste Zeile hat die Nummer 0.",
+          "a": "{s}",
+          "vars": {
+            "n": [2, 20]
+          },
+          "derive": {
+            "s": "n"
+          },
+          "where": [],
+          "count": 19
+        },
+        {
+          "q": "Berechne den dritten Koeffizienten der Zeile {n} im Pascalschen Dreieck. Die erste Zeile hat die Nummer 0.",
+          "a": "{s}",
+          "vars": {
+            "n": [3, 20]
+          },
+          "derive": {
+            "s": "n*(n-1)//2"
+          },
+          "where": [],
+          "count": 30
+        },
+        {
+          "q": "Berechne den vierten Koeffizienten der Zeile {n} im Pascalschen Dreieck. Die erste Zeile hat die Nummer 0.",
+          "a": "{s}",
+          "vars": {
+            "n": [4, 20]
+          },
+          "derive": {
+            "s": "n*(n-1)*(n-2)//6"
+          },
+          "where": [],
+          "count": 30
+        }
+      ],
+      "show": 5
+    },
+    {
+      "name": "7. Potenzen",
+      "theory": "Bei gleicher Basis werden Potenzen multipliziert, indem die Exponenten addiert werden: a^m*a^n = a^(m+n). Bei der Division werden die Exponenten subtrahiert: a^m/a^n = a^(m-n). Eine Potenz wird potenziert, indem die Exponenten multipliziert werden: (a^m)^n = a^(m*n). Außerdem gilt a^0 = 1 für a ungleich 0.",
+      "tasks": [
+        {
+          "q": "Vereinfache: x^3 * x^4.",
+          "a": "x^(3+4) = x^7."
+        },
+        {
+          "q": "Vereinfache: (a^2)^3.",
+          "a": "a^(2*3) = a^6."
+        }
+      ],
+      "templates": [
+        {
+          "q": "Berechne: {a}^{b}",
+          "a": "{s}",
+          "vars": {
+            "a": [2, 5],
+            "b": [2, 5]
+          },
+          "derive": {
+            "s": "a**b"
+          },
+          "where": [],
+          "count": 20
+        },
+        {
+          "q": "Vereinfache: x^{a} * x^{b}",
+          "a": "x^{s}",
+          "vars": {
+            "a": [1, 15],
+            "b": [1, 15]
+          },
+          "derive": {
+            "s": "a+b"
+          },
+          "where": [],
+          "count": 30
+        },
+        {
+          "q": "Vereinfache: (x^{a})^{b}",
+          "a": "x^{s}",
+          "vars": {
+            "a": [2, 8],
+            "b": [2, 8]
+          },
+          "derive": {
+            "s": "a*b"
+          },
+          "where": [],
+          "count": 30
+        }
+      ],
+      "show": 5
+    },
+    {
+      "name": "8. Bruchterme",
+      "theory": "Bruchterme enthalten Variablen im Zähler oder Nenner. Der Nenner darf niemals 0 sein. Beim Addieren und Subtrahieren wird ein gemeinsamer Nenner benötigt. Beim Multiplizieren werden Zähler und Nenner multipliziert. Vor dem Kürzen müssen gemeinsame Faktoren erkannt werden. Die Definitionsmenge schließt alle Werte aus, die einen Nenner 0 ergeben.",
+      "tasks": [
+        {
+          "q": "Warum darf der Nenner eines Bruchterms nicht 0 sein?",
+          "a": "Eine Division durch 0 ist mathematisch nicht definiert."
+        },
+        {
+          "q": "Vereinfache: frac(6x;9x).",
+          "a": "Durch Kürzen von 3x ergibt sich frac(2;3), wobei x ungleich 0 gelten muss."
+        }
+      ],
+      "templates": [
+        {
+          "q": "Vereinfache: frac({a}x;{b}x)",
+          "a": "frac({n};{m}), x ungleich 0",
+          "vars": {
+            "a": [1, 20],
+            "b": [1, 20]
+          },
+          "derive": {
+            "g": "gcd(a,b)",
+            "n": "a//g",
+            "m": "b//g"
+          },
+          "where": [],
+          "count": 30
+        },
+        {
+          "q": "Berechne und vereinfache: frac({a};x) + frac({b};x)",
+          "a": "frac({s};x), x ungleich 0",
+          "vars": {
+            "a": [-15, 15],
+            "b": [-15, 15]
+          },
+          "derive": {
+            "s": "a+b"
+          },
+          "where": [],
+          "count": 30
+        },
+        {
+          "q": "Vereinfache: frac({a}x;{b}) * frac({c};x)",
+          "a": "frac({n};{m}), x ungleich 0",
+          "vars": {
+            "a": [1, 12],
+            "b": [1, 12],
+            "c": [1, 12]
+          },
+          "derive": {
+            "n": "a*c",
+            "m": "b"
+          },
+          "where": [],
+          "count": 30
+        }
+      ],
+      "show": 5
+    },
+    {
+      "name": "9. Doppelbruchterme",
+      "theory": "Ein Doppelbruch besteht aus einem Bruch im Zähler oder Nenner eines weiteren Bruches. Zur Berechnung wird der Doppelbruch in eine Multiplikation mit dem Kehrwert umgewandelt. Anschließend werden Zähler und Nenner miteinander multipliziert und das Ergebnis gegebenenfalls gekürzt. Alle Nenner und der gesamte Nennerbruch müssen ungleich 0 sein.",
+      "tasks": [
+        {
+          "q": "Erkläre, wie ein Doppelbruch berechnet wird.",
+          "a": "Den Nennerbruch umdrehen und mit dem Zählerbruch multiplizieren."
+        },
+        {
+          "q": "Vereinfache: frac(frac(2;3);frac(4;5)).",
+          "a": "frac(2;3) * frac(5;4) = frac(10;12) = frac(5;6)."
+        }
+      ],
+      "templates": [
+        {
+          "q": "Berechne: frac(frac({a};{b});frac({c};{d}))",
+          "a": "frac({n};{m})",
+          "vars": {
+            "a": [1, 10],
+            "b": [2, 12],
+            "c": [1, 10],
+            "d": [2, 12]
+          },
+          "derive": {
+            "n": "a*d",
+            "m": "b*c"
+          },
+          "where": [],
+          "count": 30
+        },
+        {
+          "q": "Berechne: frac(frac({a};{b});{c})",
+          "a": "frac({n};{m})",
+          "vars": {
+            "a": [1, 15],
+            "b": [2, 12],
+            "c": [2, 12]
+          },
+          "derive": {
+            "n": "a",
+            "m": "b*c"
+          },
+          "where": [],
+          "count": 30
+        },
+        {
+          "q": "Berechne: frac({a};frac({b};{c}))",
+          "a": "frac({n};{m})",
+          "vars": {
+            "a": [1, 15],
+            "b": [1, 12],
+            "c": [1, 12]
+          },
+          "derive": {
+            "n": "a*c",
+            "m": "b"
+          },
+          "where": [],
+          "count": 30
+        }
+      ],
+      "show": 5
+    },
+    {
+      "name": "10. Polynomdivision",
+      "theory": "Bei der Polynomdivision wird ein Polynom durch ein anderes Polynom dividiert. Zuerst werden beide Polynome nach absteigenden Potenzen geordnet. Anschließend wird der erste Term des Dividenden durch den ersten Term des Divisors geteilt. Das Ergebnis wird mit dem gesamten Divisor multipliziert und vom bisherigen Dividend subtrahiert. Dieser Vorgang wird wiederholt, bis der Rest einen kleineren Grad als der Divisor besitzt. Es gilt: Dividend = Divisor * Quotient + Rest.",
+      "tasks": [
+        {
+          "q": "Was versteht man unter dem Rest einer Polynomdivision?",
+          "a": "Der Rest ist jener Polynomteil, der nach der Division übrig bleibt. Sein Grad muss kleiner als der Grad des Divisors sein."
+        },
+        {
+          "q": "Welche Identität gilt bei jeder Polynomdivision?",
+          "a": "Dividend = Divisor * Quotient + Rest."
+        }
+      ],
+      "templates": [
+        {
+          "q": "Führe die Polynomdivision durch: (x^2+{b}x+{c}) : (x+{a}), wobei der Dividend durch Multiplikation von (x+{a}) und (x+{s}) entstanden ist.",
+          "a": "Quotient: x+{s}, Rest: 0",
+          "vars": {
+            "a": [-9, 9],
+            "s": [-9, 9]
+          },
+          "derive": {
+            "b": "a+s",
+            "c": "a*s"
+          },
+          "where": [],
+          "count": 30
+        },
+        {
+          "q": "Führe die Polynomdivision durch: (x^2+{b}x+{c}) : (x+{a}). Berechne Quotient und Rest.",
+          "a": "Quotient: x+{q}, Rest: {r}",
+          "vars": {
+            "a": [-9, 9],
+            "b": [-9, 9],
+            "c": [-20, 20]
+          },
+          "derive": {
+            "q": "b-a",
+            "r": "c-a*(b-a)"
+          },
+          "where": [],
+          "count": 30
+        },
+        {
+          "q": "Führe die Polynomdivision durch: ({A}x^3+{B}x^2+{C}x+{D}) : (x+{a}). Der Dividend wurde aus (x+{a})*(x^2+{s}x+{t}) gebildet.",
+          "a": "Quotient: {A}x^2+{s}x+{t}, Rest: 0",
+          "vars": {
+            "a": [-5, 5],
+            "s": [-8, 8],
+            "t": [-8, 8]
+          },
+          "derive": {
+            "A": "1",
+            "B": "a+s",
+            "C": "t+a*s",
+            "D": "a*t"
+          },
+          "where": [],
+          "count": 30
+        }
+      ],
+      "show": 5
+    }
+  ]
+}

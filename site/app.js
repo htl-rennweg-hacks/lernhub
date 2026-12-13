@@ -8,12 +8,19 @@ function fillSel(id, arr, ph) {
 }
 function idx(id) { return $(id).selectedIndex - 1; }
 function clr() { $('out').innerHTML = ''; }
-function onS() { var s = idx('s'); fillSel('f', s < 0 ? [] : TREE[s].f, 'Fach w\u00e4hlen'); fillSel('c', [], 'Klasse'); fillSel('e', [], 'Pr\u00fcfung'); clr(); }
-function onF() { var s = idx('s'), f = idx('f'); fillSel('c', f < 0 ? [] : TREE[s].f[f].c, 'Klasse w\u00e4hlen'); fillSel('e', [], 'Pr\u00fcfung'); clr(); }
-function onC() { var s = idx('s'), f = idx('f'), c = idx('c'); fillSel('e', c < 0 ? [] : TREE[s].f[f].c[c].e, 'Pr\u00fcfung w\u00e4hlen'); clr(); }
+function findK(arr, k) { var i; for (i = 0; i < arr.length; i++) { if (arr[i].k == k) { return i; } } return -1; }
+function setHash() {
+  var s = idx('s'), f = idx('f'), c = idx('c'), e = idx('e'), h = '';
+  if (s >= 0) { h = TREE[s].k; if (f >= 0) { h += '/' + TREE[s].f[f].k; if (c >= 0) { h += '/' + TREE[s].f[f].c[c].k; if (e >= 0) { h += '/' + TREE[s].f[f].c[c].e[e].k; } } } }
+  location.hash = h;
+}
+function onS() { var s = idx('s'); fillSel('f', s < 0 ? [] : TREE[s].f, 'Fach w\u00e4hlen'); fillSel('c', [], 'Klasse'); fillSel('e', [], 'Pr\u00fcfung'); clr(); setHash(); }
+function onF() { var s = idx('s'), f = idx('f'); fillSel('c', f < 0 ? [] : TREE[s].f[f].c, 'Klasse w\u00e4hlen'); fillSel('e', [], 'Pr\u00fcfung'); clr(); setHash(); }
+function onC() { var s = idx('s'), f = idx('f'), c = idx('c'); fillSel('e', c < 0 ? [] : TREE[s].f[f].c[c].e, 'Pr\u00fcfung w\u00e4hlen'); clr(); setHash(); }
 function onE() {
   var s = idx('s'), f = idx('f'), c = idx('c'), e = idx('e'), sc;
   clr();
+  setHash();
   if (e < 0) { return; }
   $('out').innerHTML = 'Lade...';
   sc = document.createElement('script');
@@ -54,4 +61,16 @@ LH.show = function () {
 $('stand').innerHTML = 'Stand: ' + TREE_DATE;
 fillSel('s', TREE, 'Schule w\u00e4hlen');
 fillSel('f', [], 'Fach'); fillSel('c', [], 'Klasse'); fillSel('e', [], 'Pr\u00fcfung');
-if (TREE.length == 1) { $('s').selectedIndex = 1; onS(); }
+function fromHash() {
+  var p = location.hash.replace(/^#/, '').split('/'), s, f, c, e;
+  s = findK(TREE, p[0]); if (s < 0) { return false; }
+  $('s').selectedIndex = s + 1; onS();
+  f = p[1] ? findK(TREE[s].f, p[1]) : -1; if (f < 0) { return true; }
+  $('f').selectedIndex = f + 1; onF();
+  c = p[2] ? findK(TREE[s].f[f].c, p[2]) : -1; if (c < 0) { return true; }
+  $('c').selectedIndex = c + 1; onC();
+  e = p[3] ? findK(TREE[s].f[f].c[c].e, p[3]) : -1; if (e < 0) { return true; }
+  $('e').selectedIndex = e + 1; onE();
+  return true;
+}
+if (!fromHash() && TREE.length == 1) { $('s').selectedIndex = 1; onS(); }

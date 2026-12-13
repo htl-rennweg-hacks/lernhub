@@ -40,7 +40,7 @@ function mk() {
     '- Jedes Thema braucht "tasks" (feste Aufgaben) und/oder "templates" (Zufallsvorlagen); alle Themen des Stoffs abdecken.',
     '- Templates NUR bei rechnerischen F\u00e4chern: vars = zuf\u00e4llige ganze Zahlen [min,max]; derive = berechnete Werte (erlaubt: + - * / // % ** abs min max gcd); where = Bedingungen, die erf\u00fcllt sein m\u00fcssen (z.B. "a!=0"). Platzhalter {name}, {name:s} gibt Vorzeichen mit Leerzeichen aus (z.B. "+ 3" / "- 3"). L\u00f6sung muss mit derive aus den vars exakt berechenbar sein.',
     '- Nicht-rechnerische F\u00e4cher: nur "tasks" (Fragen + Musterantworten), \u00fcberall sinnvolle Selbstkontrolle.',
-    '- Nur ASCII-nahe Schreibweise f\u00fcr Formeln (x^2, sqrt(x), *, /), keine Sonderzeichen wie Wurzel- oder Bruchsymbole. Umlaute sind ok.',
+    '- Formeln nur in ASCII: x^2, sqrt(x), *, keine Sonderzeichen wie Wurzel- oder Bruchsymbole. BR\u00dcCHE immer mit frac(Z\u00e4hler;Nenner) schreiben, Doppelbr\u00fcche verschachtelt: frac(frac(1;2);frac(3;4)). Auch in Vorlagen: frac({a};{b}); gek\u00fcrzte Werte per derive mit gcd: "g": "gcd(n,m)", "nn": "n//g", "mm": "m//g". Nie 1/2 f\u00fcr Br\u00fcche schreiben. Umlaute sind ok.',
     '- Mindestens 3 feste Aufgaben pro Thema, je 1 Template pro rechenbarem Aufgabentyp, steigende Schwierigkeit.',
     '',
     'Der Dateiname/Pfad im Repo wird: ' + path
