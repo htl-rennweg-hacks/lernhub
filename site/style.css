@@ -1,0 +1,10 @@
+body{font-family:Verdana,Arial,sans-serif;font-size:13px;background:#fff;color:#000;margin:10px}
+#w{width:700px}
+h1{font-size:20px}h2{font-size:17px}h3{font-size:14px;border-bottom:1px solid #999}
+td{padding:2px 6px}select{width:260px}
+.a{display:none;color:#060;margin:2px 0 6px 0}
+.sol .a{display:block}
+.m{color:#666;font-size:11px}
+textarea{width:690px;font-family:Courier New,monospace;font-size:12px}
+input.t{width:260px}
+pre{background:#eee;padding:6px}

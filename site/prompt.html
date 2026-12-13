@@ -1,0 +1,32 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="robots" content="noindex,nofollow"><title>KI-Prompt</title><link rel="stylesheet" type="text/css" href="style.css"></head>
+<body><div id="w">
+<h1>KI-Prompt erstellen</h1>
+<p><a href="index.html">&laquo; zur&uuml;ck</a></p>
+<table>
+<tr><td>Schule</td><td><input class="t" id="sc" value="htl-rennweg"></td></tr>
+<tr><td>Fach</td><td><input class="t" id="fa" value="mathematik"></td></tr>
+<tr><td>Klasse</td><td><input class="t" id="kl" value="3AHITM"></td></tr>
+<tr><td>Fachtyp</td><td><select id="ty"><option value="math">Rechnerisch (Mathe, Physik, ...) - Zufallsaufgaben Pflicht</option><option value="text">Theorie (Fragen &amp; Antworten)</option></select></td></tr>
+<tr><td>Pr&uuml;fung/Test</td><td><input class="t" id="pr" value="Schularbeit 1"></td></tr>
+</table>
+<p>Stoff (optional, leer lassen = Stoff kommt als Anhang):</p>
+<textarea id="st" rows="6" cols="80"></textarea>
+<p><input type="button" value="Prompt erzeugen" onclick="mk()"></p>
+<textarea id="out" rows="16" cols="80"></textarea>
+<p>Dateipfad im Repo: <b id="pf"></b></p>
+<h2>Hochladen (GitHub Pull Request)</h2>
+<ol>
+<li>KI-Antwort (nur das JSON) als Datei mit obigem Pfad speichern.</li>
+<li>Im GitHub-Repo: <i>Add file &rarr; Create new file</i> (oder <i>Upload files</i>). Bei Fremd-Repo wird automatisch ein Fork angelegt.</li>
+<li>Pfad exakt eingeben (Ordner mit <code>/</code>), JSON einf&uuml;gen.</li>
+<li><i>Propose changes</i> &rarr; <i>Create pull request</i>.</li>
+<li>Der Bot pr&uuml;ft das Format und merged automatisch, wenn <b>nur neue</b> Dateien unter <code>exercises/</code> dabei sind. Am n&auml;chsten Morgen (oder nach dem n&auml;chsten Build) ist es online.</li>
+</ol>
+<h2>Urheberrecht &amp; Lizenz</h2>
+<p><b>Nur eigene oder frei lizenzierte Inhalte hochladen.</b> Keine Kopien oder Abschriften aus Schulb&uuml;chern, Arbeitsbl&auml;ttern, Skripten oder echten Schularbeiten/Tests &ndash; auch nicht leicht umformuliert oder per KI nachgebaut. Der vom Lehrer gegebene Stoff darf nur als Themenliste dienen, die Aufgaben m&uuml;ssen neu und eigenst&auml;ndig sein.</p>
+<p>Mit dem Upload stimmst du zu, dass dein Beitrag unter <a href="http://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a> steht. Verst&ouml;&szlig;e werden ohne R&uuml;ckfrage entfernt.</p>
+</div>
+<script type="text/javascript" src="prompt.js"></script>
+</body></html>

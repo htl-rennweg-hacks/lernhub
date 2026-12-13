@@ -1,0 +1,31 @@
+name: PR pruefen & mergen
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions: {contents: write, pull-requests: write, actions: write}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      N: ${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@v4          # Basis-Repo (vertrauenswuerdiger Code)
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Nur neue Dateien unter exercises/?
+        run: |
+          git fetch origin pull/$N/head:pr
+          git diff --name-status $(git merge-base HEAD pr) pr > diff.txt
+          test -s diff.txt
+          bad=$(grep -vP '^A\texercises/' diff.txt || true)
+          if [ -n "$bad" ]; then echo "Nicht erlaubt (nur neue Dateien in exercises/):"; echo "$bad"; exit 1; fi
+      - name: Syntax pruefen (PR-Dateien werden nur als Daten gelesen)
+        run: |
+          git checkout pr -- exercises
+          python generator/validate.py
+      - name: Mergen & neu bauen
+        run: |
+          gh pr merge $N --squash
+          gh workflow run build.yml
