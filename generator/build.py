@@ -3,6 +3,7 @@ import sys, json, re, ast, operator, random, math, shutil, datetime, html, textw
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 EX, OUT, SITE = ROOT / "exercises", ROOT / "_site", ROOT / "site"
 SCHOOLS = {"htl-rennweg": "HTL Rennweg"}
+SRC_URL = "http://lernhub.htlrennweg.danltech.xyz/"
 SEG = re.compile(r"^[A-Za-z0-9_-]+$")
 OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
        ast.Div: operator.truediv, ast.FloorDiv: operator.floordiv, ast.Mod: operator.mod}
@@ -298,8 +299,16 @@ def pdf(paras):
             b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
             b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"]
     for i, p in enumerate(pages):
-        c = "".join(p).encode("cp1252", "replace")
-        objs.append(("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents %d 0 R >>" % (6 + 2 * i)).encode())
+        wt = "lernhub.htlrennweg.danltech.xyz"
+        wb = text_box(wt, "F2", 30)
+        k = 0.7071 * wb[0] / 2
+        wm = "0.9 g\nq 0.7071 0.7071 -0.7071 0.7071 %.2f %.2f cm\n" % (297.5 - k, 421 - k) + wb[3](0, 0) + "Q\n0 g\n"
+        ft = text_box("Quelle: " + SRC_URL + "  |  \u00a9 Lernhub-Mitwirkende, CC BY-SA 4.0", "F1", 8)
+        pn = text_box("Seite %d/%d" % (i + 1, len(pages)), "F1", 8)
+        fo = "0.35 g\n" + ft[3](50, 28) + pn[3](545 - pn[0], 28) + "0 g\n"
+        c = (wm + "".join(p) + fo).encode("cp1252", "replace")
+        an = "/Annots [<< /Type /Annot /Subtype /Link /Rect [50 24 %.1f 38] /Border [0 0 0] /A << /S /URI /URI (%s) >> >>]" % (50 + ft[0], SRC_URL)
+        objs.append(("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] %s /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents %d 0 R >>" % (an, 6 + 2 * i)).encode())
         objs.append(b"<< /Length %d >>\nstream\n" % len(c) + c + b"\nendstream")
     out, offs = b"%PDF-1.4\n", []
     for n, o in enumerate(objs, 1):
