@@ -11,3 +11,14 @@ pre{background:#eee;padding:6px}
 .fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
 .nu{display:block;padding:0 2px}
 .de{display:block;padding:0 2px;border-top:1px solid #000}
+@media (max-width: 760px) {
+  body { font-size: 16px; margin: 8px; }
+  #w { width: auto; }
+  h1 { font-size: 24px; } h2 { font-size: 20px; } h3 { font-size: 17px; }
+  select, input.t { width: 100%; font-size: 16px; padding: 6px; box-sizing: border-box; }
+  textarea { width: 100%; font-size: 14px; box-sizing: border-box; }
+  td { display: block; padding: 2px 0; }
+  input, button { font-size: 16px; padding: 8px 12px; }
+  li { margin-bottom: 6px; }
+  pre { overflow: auto; }
+}

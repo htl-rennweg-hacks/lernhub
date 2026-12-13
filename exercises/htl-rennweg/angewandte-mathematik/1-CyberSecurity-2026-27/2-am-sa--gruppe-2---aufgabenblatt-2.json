@@ -237,20 +237,20 @@
     },
     {
       "name": "5. Binomische Formeln",
-      "theory": "Erste binomische Formel: (a+b)^2 = a^2+2ab+b^2. Zweite binomische Formel: (a-b)^2 = a^2-2ab+b^2. Dritte binomische Formel: (a+b)*(a-b) = a^2-b^2. Die Formeln helfen beim schnellen Ausmultiplizieren und Faktorisieren.",
+      "theory": "1. Binomische Formel: (a+b)^2 = a^2+2*a*b+b^2. 2. Binomische Formel: (a-b)^2 = a^2-2*a*b+b^2. 3. Binomische Formel: (a+b)*(a-b) = a^2-b^2. Beim Ausmultiplizieren müssen alle Produkte berücksichtigt werden. Bei der dritten binomischen Formel heben sich die gemischten Terme gegenseitig auf.",
       "tasks": [
         {
-          "q": "Schreibe die erste binomische Formel auf.",
-          "a": "(a+b)^2 = a^2+2ab+b^2."
+          "q": "Erkläre die drei binomischen Formeln und gib jeweils ihre allgemeine Form an.",
+          "a": "1. (a+b)^2 = a^2+2*a*b+b^2. 2. (a-b)^2 = a^2-2*a*b+b^2. 3. (a+b)*(a-b) = a^2-b^2."
         },
         {
-          "q": "Schreibe die dritte binomische Formel auf.",
-          "a": "(a+b)*(a-b) = a^2-b^2."
+          "q": "Welche binomische Formel passt zu (x+5)*(x-5)?",
+          "a": "Die dritte binomische Formel: (a+b)*(a-b) = a^2-b^2. Ergebnis: x^2-25."
         }
       ],
       "templates": [
         {
-          "q": "Multipliziere aus: (x+{a})^2",
+          "q": "Wende die 1. binomische Formel an und multipliziere aus: (x+{a})^2",
           "a": "x^2+{b}x+{c}",
           "vars": {
             "a": [1, 15]
@@ -263,7 +263,7 @@
           "count": 30
         },
         {
-          "q": "Multipliziere aus: (x-{a})^2",
+          "q": "Wende die 2. binomische Formel an und multipliziere aus: (x-{a})^2",
           "a": "x^2-{b}x+{c}",
           "vars": {
             "a": [1, 15]
@@ -276,15 +276,52 @@
           "count": 30
         },
         {
-          "q": "Multipliziere aus: (x+{a})*(x-{b})",
-          "a": "x^2+{c}x-{d}",
+          "q": "Wende die 3. binomische Formel an und multipliziere aus: (x+{a})*(x-{b}) mit a = b.",
+          "a": "x^2-{c}",
           "vars": {
-            "a": [1, 15],
-            "b": [1, 15]
+            "a": [1, 15]
           },
           "derive": {
-            "c": "a-b",
-            "d": "a*b"
+            "b": "a",
+            "c": "a**2"
+          },
+          "where": [],
+          "count": 30
+        },
+        {
+          "q": "Faktorisiere mithilfe der 1. binomischen Formel: x^2+{b}x+{c}",
+          "a": "(x+{a})^2",
+          "vars": {
+            "a": [1, 15]
+          },
+          "derive": {
+            "b": "2*a",
+            "c": "a**2"
+          },
+          "where": [],
+          "count": 30
+        },
+        {
+          "q": "Faktorisiere mithilfe der 2. binomischen Formel: x^2-{b}x+{c}",
+          "a": "(x-{a})^2",
+          "vars": {
+            "a": [1, 15]
+          },
+          "derive": {
+            "b": "2*a",
+            "c": "a**2"
+          },
+          "where": [],
+          "count": 30
+        },
+        {
+          "q": "Faktorisiere mithilfe der 3. binomischen Formel: x^2-{c}",
+          "a": "(x+{a})*(x-{a})",
+          "vars": {
+            "a": [1, 15]
+          },
+          "derive": {
+            "c": "a**2"
           },
           "where": [],
           "count": 30
