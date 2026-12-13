@@ -6,6 +6,8 @@ Inoffizielles Schülerprojekt (htl-rennweg-hacks) mit Übungsmaterial zum Lernen
 Statische Seite, läuft auch auf alten Browsern (IE6/XP). Aufgaben mit Zufallszahlen und PDFs (bis zu 20 Übungsblätter pro Prüfung, je Aufgaben + Lösungen; Feld `"sheets"`, Standard 10) werden jede Nacht neu erzeugt.
 
 ## Beitragen
+Repository: https://github.com/htl-rennweg-hacks/lernhub
+
 1. Auf der Seite unter "KI-Prompt erstellen" den Prompt erzeugen und mit der KI die JSON-Datei bauen lassen.
 2. Per Pull Request hochladen nach `exercises/<schule>/<fach>/<klasse>/<pruefung>.json`.
 3. Der Bot prüft das Format und merged automatisch, wenn nur neue Dateien unter `exercises/` dabei sind.

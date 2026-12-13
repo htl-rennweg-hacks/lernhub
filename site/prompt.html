@@ -3,11 +3,11 @@
 <meta name="robots" content="noindex,nofollow"><title>KI-Prompt</title><link rel="stylesheet" type="text/css" href="style.css"></head>
 <body><div id="w">
 <h1>KI-Prompt erstellen</h1>
-<p><a href="index.html">&laquo; zur&uuml;ck</a></p>
+<p><a href="index.html">&laquo; zur&uuml;ck</a> | <a href="https://github.com/htl-rennweg-hacks/lernhub">Repository auf GitHub (hier PR erstellen)</a></p>
 <table>
 <tr><td>Schule</td><td><input class="t" id="sc" value="htl-rennweg"></td></tr>
-<tr><td>Fach</td><td><input class="t" id="fa" value="angewandte-mathematik"></td></tr>
-<tr><td>Klasse</td><td><input class="t" id="kl" value="5AF"></td></tr>
+<tr><td>Fach</td><td><input class="t" id="fa" value="mathematik"></td></tr>
+<tr><td>Klasse</td><td><input class="t" id="kl" value="3AHITM"></td></tr>
 <tr><td>Fachtyp</td><td><select id="ty"><option value="math">Rechnerisch (Mathe, Physik, ...) - Zufallsaufgaben Pflicht</option><option value="text">Theorie (Fragen &amp; Antworten)</option></select></td></tr>
 <tr><td>Pr&uuml;fung/Test</td><td><input class="t" id="pr" value="Schularbeit 1"></td></tr>
 </table>
@@ -19,7 +19,7 @@
 <h2>Hochladen (GitHub Pull Request)</h2>
 <ol>
 <li>KI-Antwort (nur das JSON) als Datei mit obigem Pfad speichern.</li>
-<li>Im GitHub-Repo: <i>Add file &rarr; Create new file</i> (oder <i>Upload files</i>). Bei Fremd-Repo wird automatisch ein Fork angelegt.</li>
+<li>Im GitHub-Repo <a href="https://github.com/htl-rennweg-hacks/lernhub">htl-rennweg-hacks/lernhub</a>: <i>Add file &rarr; Create new file</i> (oder <i>Upload files</i>). Bei Fremd-Repo wird automatisch ein Fork angelegt.</li>
 <li>Pfad exakt eingeben (Ordner mit <code>/</code>), JSON einf&uuml;gen.</li>
 <li><i>Propose changes</i> &rarr; <i>Create pull request</i>.</li>
 <li>Der Bot pr&uuml;ft das Format und merged automatisch, wenn <b>nur neue</b> Dateien unter <code>exercises/</code> dabei sind. Am n&auml;chsten Morgen (oder nach dem n&auml;chsten Build) ist es online.</li>
