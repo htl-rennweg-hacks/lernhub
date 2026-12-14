@@ -1,6 +1,6 @@
 name: Build & Deploy
 on:
-  schedule: [{cron: "15 2 * * *"}]
+  schedule: [{cron: "21 */5 * * *"}]
   push: {branches: [main]}
   workflow_dispatch:
 permissions: {contents: read, pages: write, id-token: write}
